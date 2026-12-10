@@ -78,6 +78,18 @@
 #	define BIMG_CONFIG_USE_WIC 0
 #endif // BIMG_CONFIG_USE_WIC && !BX_PLATFORM_WINDOWS
 
+/// Encode images with WIC when it's present at runtime, with no link time dependency. Bundled
+/// writers are the fallback. Windows only.
+///
+#ifndef BIMG_CONFIG_ENCODE_WIC
+#	define BIMG_CONFIG_ENCODE_WIC BX_PLATFORM_WINDOWS
+#endif // BIMG_CONFIG_ENCODE_WIC
+
+#if BIMG_CONFIG_ENCODE_WIC && !BX_PLATFORM_WINDOWS
+#	undef  BIMG_CONFIG_ENCODE_WIC
+#	define BIMG_CONFIG_ENCODE_WIC 0
+#endif // BIMG_CONFIG_ENCODE_WIC && !BX_PLATFORM_WINDOWS
+
 /// Use stb_image for BMP, GIF, HDR, JPEG, PIC, PNM, PSD and TGA. When disabled those formats are
 /// not parsed, except for BMP, GIF and JPEG when `BIMG_CONFIG_USE_WIC` decodes them.
 ///
@@ -96,6 +108,32 @@
 #ifndef BIMG_CONFIG_PARSE_BMP
 #	define BIMG_CONFIG_PARSE_BMP (BIMG_CONFIG_PARSE_ENABLE && (BIMG_CONFIG_USE_WIC || BIMG_CONFIG_USE_STB_IMAGE) )
 #endif // BIMG_CONFIG_PARSE_BMP
+
+/// CUBE (Adobe .cube) - 3D color lookup table as text.
+///
+#ifndef BIMG_CONFIG_PARSE_CUBE
+#	define BIMG_CONFIG_PARSE_CUBE BIMG_CONFIG_PARSE_ENABLE
+#endif // BIMG_CONFIG_PARSE_CUBE
+
+/// 3DL (Autodesk .3dl) - 3D color lookup table as text.
+///
+#ifndef BIMG_CONFIG_PARSE_3DL
+#	define BIMG_CONFIG_PARSE_3DL BIMG_CONFIG_PARSE_ENABLE
+#endif // BIMG_CONFIG_PARSE_3DL
+
+/// CSP (cineSpace .csp) - color lookup table as text: a prelut, then a 1D or a 3D table.
+/// `lutParse`'s.
+///
+#ifndef BIMG_CONFIG_PARSE_CSP
+#	define BIMG_CONFIG_PARSE_CSP BIMG_CONFIG_PARSE_ENABLE
+#endif // BIMG_CONFIG_PARSE_CSP
+
+/// CLF (Academy/ASC Common LUT Format, SMPTE ST 2136-1) - a list of color operations as XML.
+/// `lutParse`'s.
+///
+#ifndef BIMG_CONFIG_PARSE_CLF
+#	define BIMG_CONFIG_PARSE_CLF BIMG_CONFIG_PARSE_ENABLE
+#endif // BIMG_CONFIG_PARSE_CLF
 
 /// EXR (OpenEXR) - high dynamic range image format by ILM.
 ///
@@ -126,6 +164,12 @@
 #ifndef BIMG_CONFIG_PARSE_JPEG
 #	define BIMG_CONFIG_PARSE_JPEG (BIMG_CONFIG_PARSE_ENABLE && (BIMG_CONFIG_USE_WIC || BIMG_CONFIG_USE_STB_IMAGE) )
 #endif // BIMG_CONFIG_PARSE_JPEG
+
+/// PFM (Portable Float Map) - 32-bit floating point RGB or grayscale image format.
+///
+#ifndef BIMG_CONFIG_PARSE_PFM
+#	define BIMG_CONFIG_PARSE_PFM BIMG_CONFIG_PARSE_ENABLE
+#endif // BIMG_CONFIG_PARSE_PFM
 
 /// PIC (Softimage) - image format used by Softimage 3D tools.
 ///
